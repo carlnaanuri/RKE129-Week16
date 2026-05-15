@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= recipe.fName %> <%= recipe.lName %> - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="page">
+    <div class="layout">
+
+        <aside class="left-column">
+            <div class="profile-wrapper-fixed">
+                <img src="/images/dude.jpg" alt="Profile" class="cv-photo-static">
+            </div>
+
+            <div class="sidebar-header">
+                <h1><%= recipe.fName %> <%= recipe.lName %></h1>
+            </div>
+
+            <div class="contact-section">
+                <div class="contact-box">Birth: <%= recipe.birth %></div>
+                <div class="contact-box">Mobile: <%= recipe.mobile %></div>
+                <div class="contact-box">Mail: <%= recipe.email %></div>
+                <div class="contact-box">Location: <%= recipe.location %></div>
+            </div>
+            
+            <section class="skills-section">
+                <h2>SKILLS</h2>
+                
+                <h3>Technical Skills</h3>
+                <ul class="technical-skills">
+                    <% recipe.technicalSkills.forEach(skill => { %>
+                        <li><%= skill %></li>
+                    <% }) %>
+                </ul>
+                
+                <h3>Soft Skills</h3>
+                <ul class="soft-skills">
+                    <% recipe.softSkills.forEach(skill => { %>
+                        <li><%= skill %></li>
+                    <% }) %>
+                </ul>
+            </section>
+            
+            <div class="footer-left">
+                <h2>Find me on</h2>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="right-column">
+
+            <header class="mobile-header">
+                <div class="profile-wrapper">
+                    <img src="/images/dude.jpg" alt="Profile Picture" class="profile-img">
+                </div>
+                <h1><%= recipe.fName %> <%= recipe.lName %></h1>
+                <div class="contacts">
+                    <div>Birth: <%= recipe.birth %></div>
+                    <div>Mobile: <%= recipe.mobile %></div>
+                    <div>Mail: <%= recipe.email %></div>
+                    <div>Location: <%= recipe.location %></div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="about">
+                    <h2>ABOUT</h2>
+                    <p><%= recipe.about %></p>
+                </section>
+
+                <section class="education">
+                    <h2>EDUCATION</h2>
+                    <% recipe.education.forEach(edu => { %>
+                        <div class="row-item" style="margin-bottom: 20px;">
+                            <div class="date"><%= edu.year %></div>
+                            <div>
+                                <h3><%= edu.institution %></h3>
+                                <p><%= edu.study %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                </section>
+
+                <section class="experience">
+                    <h2>EXPERIENCE</h2>
+                    <% recipe.experience.forEach(exp => { %>
+                        <article class="timeline-item" style="margin-bottom: 25px;">
+                            <h3><%= exp.company %></h3>
+                            <h4><%= exp.position %></h4>
+                            <strong class="date"><%= exp.year %></strong>
+                            <ul>
+                                <% exp.details.forEach(detail => { %>
+                                    <li><%= detail %></li>
+                                <% }) %>
+                            </ul>
+                        </article>
+                    <% }) %>
+                </section>
+
+                <section class="courses">
+                    <h2>COURSES</h2>
+                    <% recipe.courses.forEach(course => { %>
+                        <article class="timeline-item course-item">
+                            <h3><%= course.name %></h3>
+                            <strong><%= course.duration %> (<%= course.year %>)</strong>
+                            <p><%= course.desc %></p>
+                        </article>
+                    <% }) %>
+                </section>
+
+                <div class="contact-wrapper desktop-only">
+                    <a href="mailto:<%= recipe.email %>" class="contact-btn">Contact me</a>
+                </div>
+
+                <section class="mobile-bottom">
+                    <div class="skills-wrapper">
+                        <div class="skills-section">
+                            <h2>SKILLS</h2>
+                            
+                            <div class="skills-group">
+                                <h3>Technical Skills</h3>
+                                <ul>
+                                    <% recipe.technicalSkills.forEach(skill => { %>
+                                        <li><%= skill %></li>
+                                    <% }) %>
+                                </ul>
+                            </div>
+                
+                            <% if (recipe.softSkills) { %>
+                            <div class="skills-group">
+                                <h3>Soft Skills</h3>
+                                <ul>
+                                    <% recipe.softSkills.forEach(skill => { %>
+                                        <li><%= skill %></li>
+                                    <% }) %>
+                                </ul>
+                            </div>
+                            <% } %>
+                        </div>
+                    </div>
+                
+                    <div class="mobile-centered-content">
+                        <div class="contact-wrapper">
+                            <a href="mailto:<%= recipe.email %>" class="contact-btn">Contact me</a>
+                        </div>
+                
+                        <div class="mobile-footer-info">
+                            <p>Find me on</p>
+                            <div class="socials">
+                                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                         
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer-right">
+                © 2026 <%= recipe.fName %> <%= recipe.lName %>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

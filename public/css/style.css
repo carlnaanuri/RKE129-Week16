@@ -1,0 +1,378 @@
+/* --- Üldine layout --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #e9e9e9;
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+.layout {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto; /* Eemaldab valge riba ülevalt */
+    min-height: 100vh;
+    background: #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- Vasak sidebar --- */
+.left-column {
+    width: 320px;
+    background: #263f66;
+    color: #fff;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-img {
+    /* pointer-events: none; <--- EEMALDA SEE RIDA */
+    cursor: pointer !important;
+    transition: opacity 0.2s ease-in-out;
+    opacity: 1 !important;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Desktopi ümbris */
+.profile-wrapper-fixed {
+    width: 180px;
+    height: 180px;
+    border-radius: 50% !important;
+    overflow: hidden !important; /* See on KRIITILINE rida */
+    position: relative; /* Hoiab sisu paigal */
+    background-color: #263f66; /* Sama mis taust, et ei vilguks valget */
+}
+
+/* Mobiili ümbris */
+.mobile-header .profile-wrapper {
+    width: 150px;
+    height: 150px;
+    border-radius: 50% !important;
+    overflow: hidden !important; /* See on KRIITILINE rida */
+    position: relative;
+}
+.cv-photo-static, 
+.profile-img,
+.profile-wrapper-fixed img,
+.profile-wrapper img {
+    cursor: pointer !important;
+    pointer-events: auto !important; /* See on kriitiline, et kursor üldse ilmuks */
+}
+
+/* Pildid ise */
+.cv-photo-static, 
+.profile-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    border-radius: 50%; /* Lisame igaks juhuks ka pildile endale */
+}
+
+.profile-wrapper-fixed {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 25px auto;
+    border: 4px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+
+.cv-photo-static {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-header h1 {
+    color: #fff;
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.contact-box {
+    background: #fff;
+    color: #162744;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+.contact-btn {
+    margin: 40px auto;
+    padding: 14px 35px;
+    background: #8fbcbc; /* Algne heleroheline toon */
+    color: #162744;
+    border-radius: 50px;
+    width: fit-content;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+.left-column .contact-wrapper.desktop-only {
+    margin-top: 30px;
+    text-align: center;
+    display: block; /* Desktopis nähtav */
+}
+.left-column .contact-btn {
+    display: inline-block;
+    background-color: #8fbcbc; /* Sinu heleroheline toon */
+    color: #162744;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.left-column .contact-btn:hover {
+    background-color: #7aa8a8;
+    transform: scale(1.05);
+}
+/* --- Pealkirjad (Ainult teksti pikkune joon) --- */
+h2 {
+    color: #162744;
+    border-bottom: 2px solid #162744;
+    display: inline-block; /* See teeb joone täpselt teksti pikkuseks */
+    padding-bottom: 2px;
+    margin-bottom: 15px;
+    margin-top: 25px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.left-column h2 {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+/* --- Sisu paremal --- */
+.right-column {
+    flex: 1;
+    background: #fff;
+    padding: 50px 60px;
+}
+
+.skills-section h3 {
+    color: #fff;
+    font-size: 0.95rem;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.skills-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills-section li {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.skills-section li::before {
+    content: "• ";
+    margin-right: 8px;
+}
+
+.footer-left {
+    margin-top: auto;
+    padding-top: 40px;
+    text-align: center;
+}
+.footer-right {
+    margin-top: auto;      /* Lükkab footeri sisuosa lõppu */
+    padding-top: 20px;
+    text-align: center;    /* See joondab teksti horisontaalselt keskele */
+    width: 100%;           /* Tagab, et ala ulatub seinast seinani */
+    font-size: 12px;
+    color: #aaa;
+}
+
+.footer-left p, 
+.footer-left h2, 
+.footer-left h3 {
+    border-bottom: none !important;
+}
+
+.socials {
+    margin-top: 15px;
+}
+
+.socials a {
+    color: #2f7e80;
+    font-size: 1.2rem;
+    margin: 0 10px;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.socials a:hover {
+    opacity: 1;
+}
+
+/* 1. Desktop vaates on mobiili päis ALATI peidus */
+.mobile-header {
+    display: none !important;
+}
+.mobile-bottom {
+    display: none !important;
+}
+
+.left-column .skills-section h2 {
+    border-bottom: none !important;
+    text-decoration: none !important;
+    padding-bottom: 0;
+}
+
+/* 2. Ainult siis, kui ekraan on kitsam kui 900px, muudame asju */
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    /* Peidame suure külgriba */
+    .left-column {
+        display: none !important;
+    }
+
+    /* NÄITAME mobiili päist alles siin */
+    .mobile-header {
+        display: block !important;
+        text-align: center;
+        padding: 30px 20px;
+        background: #fff;
+        border-bottom: 1px solid #eee;
+    }
+
+    .right-column {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    /* ... muud mobiili stiilid ... */
+
+    .mobile-header .profile-wrapper {
+        width: 250px;
+        height: 250px;
+        border-radius: 50% !important; /* Tagab ümmarguse kuju */
+        overflow: hidden !important;   /* Peidab pildi nurgad */
+        margin: 0 auto 15px;
+        border: 2px solid #162744;     /* Sinu tumesinine värv */
+    }
+
+    .profile-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;  /* Hoiab pildi proportsioonis */
+        display: block;
+    }
+    .year {
+        display: block;      /* Tagab, et element võtab terve rea laiuse */
+        text-align: center;  /* Viib teksti keskele */
+        margin-top: 20px;
+        font-size: 12px;
+        color: #aaa;
+        width: 100%;         /* Igaks juhuks täislaius */
+    }
+    .footer-right {
+        margin-top: auto;      /* Lükkab footeri sisuosa lõppu */
+        padding-top: 20px;
+        text-align: center;    /* See joondab teksti horisontaalselt keskele */
+        width: 100%;           /* Tagab, et ala ulatub seinast seinani */
+        font-size: 12px;
+        color: #aaa;
+    }
+    .mobile-bottom {
+        display: block !important;
+        margin-top: 40px;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 10px;
+        text-align: center;
+    }
+.profile-img {
+    pointer-events: auto !important; /* Lubab klikid */
+    cursor: pointer;
+}
+.desktop-only {
+    display: none !important;
+}
+.skills-wrapper {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.mobile-bottom h2 {
+    display: inline-block;
+    border-bottom: 2px solid #162744;
+    margin-bottom: 20px;
+    text-decoration: none !important; /* Eemaldab igasuguse underline */
+}
+
+/* Alumine sisu joondub keskele */
+.mobile-centered-content {
+    text-align: center;
+    width: 100%;
+    margin-top: 40px;
+    border-top: 1px solid #eee; /* Õrn eraldusjoon */
+    padding-top: 30px;
+}
+
+/* Kontaktinupp */
+.contact-btn {
+    display: inline-block;
+    background-color: #8fbcbc;
+    color: #162744;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none !important; /* Eemaldab nupu alljoone */
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Sotsiaalmeedia blokk */
+.mobile-footer-info p {
+    text-decoration: none !important;
+    margin-bottom: 15px;
+    color: #666;
+    border: none !important; /* Veendume, et siin pole piirjooni */
+}
+
+.socials {
+    display: flex;
+    justify-content: center; /* Viib ikoonid keskele */
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.socials a {
+    text-decoration: none !important; /* Eemaldab ikoonide alljoone */
+    color: #162744;
+    font-size: 1.5rem;
+}
+
+.mobile-year {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+}

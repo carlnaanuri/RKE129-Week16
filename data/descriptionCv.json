@@ -1,0 +1,77 @@
+{
+    "fName": "John",
+    "lName": "Doe",
+    "birth": "April 12, 1995",
+    "mobile": "+372 5678 9101",
+    "email": "john.doe@example.com",
+    "location": "Tallinn, Estonia",
+    "about": "I am a motivated Junior Web Developer with a passion for building clean, functional, and user-centric web applications. With a strong foundation in modern JavaScript and a keen eye for design, I enjoy turning complex problems into simple, elegant solutions. I am a lifelong learner always looking to stay up-to-date with the latest industry trends.",
+    "technicalSkills": ["HTML5 & CSS3", "JavaScript (ES6+)", "Node.js & Express", "EJS", "Git & GitHub", "Figma"],
+    "softSkills": ["Problem Solving", "Teamwork", "Time Management", "Adaptability", "Communication"],
+    "education": [
+        {
+            "year": "2020 – 2023",
+            "institution": "Tallinn University",
+            "study": "BSc in Computer Science"
+        },
+        {
+            "year": "2010 – 2012",
+            "institution": "Estonian Information Technology College",
+            "study": "Vocational Training in IT Systems Administration"
+        },
+        {
+            "year": "2007 – 2010",
+            "institution": "Tallinn High School",
+            "study": "General Secondary Education"
+        }
+    ],
+    "experience": [
+        {
+            "company": "Global Tech Solutions",
+            "position": "Web Developer",
+            "year": "2023 - Present",
+            "details": [
+                "Developed and maintained high-traffic e-commerce websites using modern JavaScript frameworks.",
+                "Collaborated with UI/UX designers to implement pixel-perfect, responsive front-end components.",
+                "Optimized website performance, resulting in a 20% decrease in page load times.",
+                "Integrated third-party APIs and managed database synchronization for client projects."
+            ]
+        },
+        {
+            "company": "Creative Media Agency",
+            "position": "Intern Designer",
+            "year": "2022 - 2023",
+            "details": [
+                "Created wireframes and interactive prototypes in Figma.",
+                "Improved the user interface of the company internal dashboard.",
+                "Learned the fundamentals of front-end development through hands-on tasks."
+            ]
+        },
+        {
+            "company": "Innovative Web Studio",
+            "position": "Junior Developer",
+            "year": "2018 - 2021",
+            "details": [
+                "Collaborating with senior developers to build responsive web interfaces.",
+        "Assisting in the development of RESTful APIs using Node.js.",
+        "Participating in daily stand-ups and contributing to project planning."
+            ]
+        }
+        
+        
+    ],
+    "courses": [
+        {
+            "name": "Full-Stack Web BootCamp",
+            "duration": "6 months",
+            "year": "2023",
+            "desc": "Intensive training focusing on React, Node.js and database management."
+        },
+        {
+            "name": "UI/UX Design Fundamentals",
+            "duration": "8 weeks",
+            "year": "2022",
+            "desc": "Explored the core principles of user experience and visual design."
+        }
+    ]
+}
