@@ -10,7 +10,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-    // Loeme andmed uuest failist descriptionCv.json
+
     const jsonFilePath = path.join(__dirname, 'data', 'descriptionCv.json');
 
     fs.readFile(jsonFilePath, 'utf8', (err, data) => {
@@ -19,11 +19,12 @@ app.get('/', (req, res) => {
             return res.status(500).send("Andmete laadimine ebaõnnestus");
         }
         const jsonData = JSON.parse(data);
-        // Saadame andmed EJS-i nimega 'recipe' (et ühtiks su sooviga)
-        res.render('index', { recipe: jsonData });
+
+        res.render('index', { cv: jsonData });
     });
 });
 
 app.listen(PORT, () => {
     console.log(`Server töötab pordis ${PORT}`);
 });
+

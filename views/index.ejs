@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= recipe.fName %> <%= recipe.lName %> - CV</title>
+    <title><%= cv.fName %> <%= cv.lName %> - CV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,14 +21,14 @@
             </div>
 
             <div class="sidebar-header">
-                <h1><%= recipe.fName %> <%= recipe.lName %></h1>
+                <h1><%= cv.fName %> <%= cv.lName %></h1>
             </div>
 
             <div class="contact-section">
-                <div class="contact-box">Birth: <%= recipe.birth %></div>
-                <div class="contact-box">Mobile: <%= recipe.mobile %></div>
-                <div class="contact-box">Mail: <%= recipe.email %></div>
-                <div class="contact-box">Location: <%= recipe.location %></div>
+                <div class="contact-box">Age: <%= cv.age %></div>
+                <div class="contact-box">Mobile: <%= cv.mobile %></div>
+                <div class="contact-box">Mail: <%= cv.email %></div>
+                <div class="contact-box">Location: <%= cv.location %></div>
             </div>
             
             <section class="skills-section">
@@ -36,14 +36,14 @@
                 
                 <h3>Technical Skills</h3>
                 <ul class="technical-skills">
-                    <% recipe.technicalSkills.forEach(skill => { %>
+                    <% cv.technicalSkills.forEach(skill => { %>
                         <li><%= skill %></li>
                     <% }) %>
                 </ul>
                 
                 <h3>Soft Skills</h3>
                 <ul class="soft-skills">
-                    <% recipe.softSkills.forEach(skill => { %>
+                    <% cv.softSkills.forEach(skill => { %>
                         <li><%= skill %></li>
                     <% }) %>
                 </ul>
@@ -65,24 +65,24 @@
                 <div class="profile-wrapper">
                     <img src="/images/dude.jpg" alt="Profile Picture" class="profile-img">
                 </div>
-                <h1><%= recipe.fName %> <%= recipe.lName %></h1>
+                <h1><%= cv.fName %> <%= cv.lName %></h1>
                 <div class="contacts">
-                    <div>Birth: <%= recipe.birth %></div>
-                    <div>Mobile: <%= recipe.mobile %></div>
-                    <div>Mail: <%= recipe.email %></div>
-                    <div>Location: <%= recipe.location %></div>
+                    <div>Age: <%= cv.age %></div>
+                    <div>Mobile: <%= cv.mobile %></div>
+                    <div>Mail: <%= cv.email %></div>
+                    <div>Location: <%= cv.location %></div>
                 </div>
             </header>
 
             <main class="content">
                 <section class="about">
                     <h2>ABOUT</h2>
-                    <p><%= recipe.about %></p>
+                    <p><%= cv.about %></p>
                 </section>
 
                 <section class="education">
                     <h2>EDUCATION</h2>
-                    <% recipe.education.forEach(edu => { %>
+                    <% cv.education.forEach(edu => { %>
                         <div class="row-item" style="margin-bottom: 20px;">
                             <div class="date"><%= edu.year %></div>
                             <div>
@@ -95,7 +95,7 @@
 
                 <section class="experience">
                     <h2>EXPERIENCE</h2>
-                    <% recipe.experience.forEach(exp => { %>
+                    <% cv.experience.forEach(exp => { %>
                         <article class="timeline-item" style="margin-bottom: 25px;">
                             <h3><%= exp.company %></h3>
                             <h4><%= exp.position %></h4>
@@ -111,7 +111,7 @@
 
                 <section class="courses">
                     <h2>COURSES</h2>
-                    <% recipe.courses.forEach(course => { %>
+                    <% cv.courses.forEach(course => { %>
                         <article class="timeline-item course-item">
                             <h3><%= course.name %></h3>
                             <strong><%= course.duration %> (<%= course.year %>)</strong>
@@ -121,7 +121,7 @@
                 </section>
 
                 <div class="contact-wrapper desktop-only">
-                    <a href="mailto:<%= recipe.email %>" class="contact-btn">Contact me</a>
+                    <a href="mailto:<%= cv.email %>" class="contact-btn">Contact me</a>
                 </div>
 
                 <section class="mobile-bottom">
@@ -132,17 +132,17 @@
                             <div class="skills-group">
                                 <h3>Technical Skills</h3>
                                 <ul>
-                                    <% recipe.technicalSkills.forEach(skill => { %>
+                                    <% cv.technicalSkills.forEach(skill => { %>
                                         <li><%= skill %></li>
                                     <% }) %>
                                 </ul>
                             </div>
                 
-                            <% if (recipe.softSkills) { %>
+                            <% if (cv.softSkills) { %>
                             <div class="skills-group">
                                 <h3>Soft Skills</h3>
                                 <ul>
-                                    <% recipe.softSkills.forEach(skill => { %>
+                                    <% cv.softSkills.forEach(skill => { %>
                                         <li><%= skill %></li>
                                     <% }) %>
                                 </ul>
@@ -153,7 +153,7 @@
                 
                     <div class="mobile-centered-content">
                         <div class="contact-wrapper">
-                            <a href="mailto:<%= recipe.email %>" class="contact-btn">Contact me</a>
+                            <a href="mailto:<%= cv.email %>" class="contact-btn">Contact me</a>
                         </div>
                 
                         <div class="mobile-footer-info">
@@ -170,7 +170,7 @@
             </main>
 
             <footer class="footer-right">
-                © 2026 <%= recipe.fName %> <%= recipe.lName %>
+                © 2026 <%= cv.fName %> <%= cv.lName %>
             </footer>
         </div>
     </div>

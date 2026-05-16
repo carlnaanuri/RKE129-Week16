@@ -1,9 +1,9 @@
 {
     "fName": "John",
     "lName": "Doe",
-    "birth": "April 12, 1995",
+    "age": "34",
     "mobile": "+372 5678 9101",
-    "email": "john.doe@example.com",
+    "email": "john.doe@gmail.com",
     "location": "Tallinn, Estonia",
     "about": "I am a motivated Junior Web Developer with a passion for building clean, functional, and user-centric web applications. With a strong foundation in modern JavaScript and a keen eye for design, I enjoy turning complex problems into simple, elegant solutions. I am a lifelong learner always looking to stay up-to-date with the latest industry trends.",
     "technicalSkills": ["HTML5 & CSS3", "JavaScript (ES6+)", "Node.js & Express", "EJS", "Git & GitHub", "Figma"],
